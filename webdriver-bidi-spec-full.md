@@ -1,5 +1,5 @@
 ---
-generated_at: '2026-11-22T04:13:57Z'
+generated_at: '2026-11-29T04:45:18Z'
 source_url: 'https://www.w3.org/TR/2026/WD-webdriver-bidi-20260629'
 ---
 
