@@ -878,6 +878,7 @@ browsingContext.BaseInfo = (
  url: text,
  userContext: browser.UserContext,
  ? parent: browsingContext.BrowsingContext / null,
+ ? title: text,
 )
 
 ```cddl
@@ -891,6 +892,7 @@ browsingContext.BaseInfo = (
   url: text,
   userContext: browser.UserContext,
   ? parent: browsingContext.BrowsingContext / null,
+  ? title: text,
 )
 
 browsingContext.Info = {
