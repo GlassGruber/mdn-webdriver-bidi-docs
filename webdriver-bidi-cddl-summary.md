@@ -317,7 +317,9 @@ the user prompt handler.
 
 > [!NOTE]
 > file handles file picker. "accept" and "dismiss" dismisses
-the picker. "ignore" keeps the picker open.
+the picker. "ignore" keeps the picker open. A file dialog behavior configured
+with commands/browser.setFileDialogBehavior takes precedence
+over this handler.
 
 ```cddl
 session.UserPromptHandler = {
@@ -513,7 +515,8 @@ BrowserResult = (
  browser.GetUserContextsResult /
  browser.RemoveUserContextResult /
  browser.SetClientWindowStateResult /
- browser.SetDownloadBehaviorResult
+ browser.SetDownloadBehaviorResult /
+ browser.SetFileDialogBehaviorResult
 )
 
 ```cddl
@@ -524,7 +527,8 @@ BrowserCommand = (
   browser.GetUserContexts //
   browser.RemoveUserContext //
   browser.SetClientWindowState //
-  browser.SetDownloadBehavior
+  browser.SetDownloadBehavior //
+  browser.SetFileDialogBehavior
 )
 ```
 
@@ -536,7 +540,8 @@ BrowserResult = (
   browser.GetUserContextsResult /
   browser.RemoveUserContextResult /
   browser.SetClientWindowStateResult /
-  browser.SetDownloadBehaviorResult
+  browser.SetDownloadBehaviorResult /
+  browser.SetFileDialogBehaviorResult
 )
 ```
 
@@ -759,6 +764,44 @@ browser.SetDownloadBehavior = (
 
 ```cddl
 browser.SetDownloadBehaviorResult = EmptyResult
+```
+
+
+#### 2.2.3.8. #### The browser.setFileDialogBehavior Command ####
+
+The browser.setFileDialogBehavior command
+configures how the remote end handles file dialogs.
+
+```cddl
+browser.SetFileDialogBehavior = (
+        method: "browser.setFileDialogBehavior",
+        params: browser.SetFileDialogBehaviorParameters
+      )
+
+      browser.SetFileDialogBehaviorParameters = {
+        fileDialogBehavior: browser.FileDialogBehavior / null,
+        ? userContexts: [+browser.UserContext]
+      }
+
+      browser.FileDialogBehavior = {
+        (
+          browser.FileDialogBehaviorAccept //
+          browser.FileDialogBehaviorDismiss
+        )
+      }
+
+      browser.FileDialogBehaviorAccept = (
+        type: "accept",
+        paths: [+text]
+      )
+
+      browser.FileDialogBehaviorDismiss = (
+        type: "dismiss"
+      )
+```
+
+```cddl
+browser.SetFileDialogBehaviorResult = EmptyResult
 ```
 
 
